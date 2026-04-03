@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prabhu Money Transfer</title>
+    <link rel="shortcut icon" href="Prabhu_logo_small.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+   <style>
+      :root {
+            --brand-red: #e6403a;
+            --brand-blue: #0f5b88;
+            --text-dark: #0b2238;
+            --text-light: #f8fbff;
+            --bg-overlay: rgba(9, 29, 47, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', Arial, Helvetica, sans-serif;
+            color: var(--text-dark);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 24px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
+        }
+
+        .site-header.scrolled .topbar {
+            display: none;
+        }
+
+        .site-header.scrolled {
+            background: #ffffff;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .site-header.scrolled .navrow {
+            background: transparent;
+            border-bottom: none;
+        }
+
+        .site-header.scrolled .nav-list a {
+            color: var(--brand-red);
+        }
+
+        .site-header.scrolled .nav-list a:hover {
+            color: #c73631;
+        }
+
+        .site-header.scrolled .nav-list a.active {
+            color: var(--brand-red);
+        }
+
+        .topbar {
+            background: transparent;
+        }
+
+        .topbar-inner {
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .navrow {
+            background: transparent;
+            backdrop-filter: none;
+            border-bottom: none;
+        }
+
+        .brand-logo {
+            height: 46px;
+            width: auto;
+            display: block;
+            border: none;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: 0;
+            padding: 8px;
+            cursor: pointer;
+            position: relative;
+            z-index: 30;
+        }
+
+        .nav-toggle .bar {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: #ffffff;
+            margin: 4px 0;
+            transition: all 0.3s ease;
+        }
+
+        .site-header.scrolled .nav-toggle .bar {
+            background: var(--brand-red);
+        }
+
+        .nav-toggle.active .bar:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav-toggle.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active .bar:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .nav {
+            margin-left: 24px;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-list a {
+            text-decoration: none;
+            color: rgba(239, 255, 255, 0.85);
+            font-weight: 400;
+            font-size: 14px;
+        }
+
+        .nav-list a.active {
+            color: #EFF3F5;
+            font-weight: 600;
+        }
+
+        .nav-list a:hover {
+            color: #EFFFFF;
+        }
+
+        .toll-free {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #FFE8DC;
+            font-size: 12px;
+        }
+
+        .toll-free .icon {
+            color: #FFE8DC;
+        }
+
+        .toll-free .label {
+            color: #FFE8DC;
+        }
+
+        .toll-free strong {
+            color: #FFF8F4;
+            font-size: 12px;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            background-image: url('image_banner-2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 92vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero .overlay {
+            position: absolute;
+            inset: 0;
+            background: var(--bg-overlay);
+        }
+
+        .hero-content {
+            position: relative;
+            padding-top: 140px;
+            padding-bottom: 48px;
+            color: var(--text-light);
+        }
+
+        .hero-title {
+            margin: 0 0 12px 0;
+            font-size: 60px;
+            line-height: 1.1;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            margin: 0 0 28px 0;
+            font-size: 22px;
+            font-weight: 400;
+        }
+
+        .search-block {
+            background: rgba(255, 255, 255, 0.14);
+            padding: 16px;
+            border-radius: 10px;
+            backdrop-filter: blur(4px);
+            max-width: 800px;
+        }
+
+        .search-title {
+            margin: 0 0 10px 0;
+            font-weight: 500;
+        }
+
+        .agent-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 12px;
+        }
+
+        .agent-form .field select {
+            width: 100%;
+            height: 44px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0 12px;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            height: 44px;
+            border: none;
+            border-radius: 8px;
+            background: var(--brand-red);
+            color: #fff;
+            padding: 0 22px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+/* Dropdown Menu Styles */
+.has-dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(15, 91, 136, 0.98);
+    backdrop-filter: blur(10px);
+    min-width: 220px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.has-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li {
+    border-bottom: none;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 20px;
+    color: rgba(239, 255, 255, 0.85);
+    font-size: 14px;
+    font-weight: 400;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #EFFFFF;
+    padding-left: 24px;
+}
+
+/* Scrolled header dropdown */
+.site-header.scrolled .dropdown-menu {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.site-header.scrolled .dropdown-menu a {
+    color: var(--brand-red);
+}
+
+.site-header.scrolled .dropdown-menu a:hover {
+    background: rgba(230, 64, 58, 0.1);
+    color: #c73631;
+}
+
+/* Mobile Dropdown Styles */
+@media (max-width: 992px) {
+    .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: none;
+        box-shadow: none;
+        border-radius: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        min-width: auto;
+    }
+
+    .has-dropdown.active .dropdown-menu {
+        max-height: 200px;
+        margin-top: 8px;
+    }
+
+    .dropdown-menu a {
+        padding: 12px 20px 12px 40px;
+        font-size: 14px;
+    }
+
+    .dropdown-menu a:hover {
+        padding-left: 44px;
+    }
+
+    .site-header.scrolled .dropdown-menu {
+        background: rgba(0, 0, 0, 0.03);
+    }
+
+    .has-dropdown > a::after {
+        content: '▼';
+        font-size: 10px;
+        margin-left: 8px;
+        transition: transform 0.3s ease;
+        display: inline-block;
+    }
+
+    .has-dropdown.active > a::after {
+        transform: rotate(180deg);
+    }
+}
+        /* Header & Hero Responsive Styles */
+@media (max-width: 992px) {
+    .topbar-inner {
+        height: 32px;
+        font-size: 11px;
+    }
+
+    .toll-free {
+        font-size: 10px;
+        gap: 6px;
+    }
+
+    .toll-free strong {
+        font-size: 10px;
+    }
+
+    .header-inner {
+        height: 64px;
+    }
+
+    .nav-toggle {
+        display: block;
+        order: -1;
+    }
+
+    .brand {
+        flex: 1;
+        text-align: center;
+    }
+
+    .brand-logo {
+        height: 40px;
+    }
+
+    .nav {
+        position: fixed;
+        top: 96px;
+        left: 0;
+        right: 0;
+        background: rgba(15, 91, 136, 0.98);
+        backdrop-filter: blur(10px);
+        padding: 20px 0;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        margin-left: 0;
+        z-index: 25;
+    }
+
+    .site-header.scrolled .nav {
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav.nav-open {
+        transform: translateX(0);
+    }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 0;
+        padding: 0 24px;
+    }
+
+    .nav-list li {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .site-header.scrolled .nav-list li {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-list a {
+        display: block;
+        padding: 16px 0;
+        font-size: 16px;
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+
+    .hero-content {
+        padding-top: 130px;
+    }
+
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+    }
+
+    .agent-form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .search-block {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .topbar-inner {
+        height: 28px;
+        font-size: 10px;
+    }
+
+    .toll-free {
+        font-size: 9px;
+        gap: 4px;
+    }
+
+    .toll-free strong {
+        font-size: 9px;
+    }
+
+    .header-inner {
+        height: 60px;
+        padding: 0 16px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    .brand-logo {
+        height: 36px;
+    }
+
+    .nav {
+        top: 88px;
+    }
+
+    .hero {
+        min-height: 60vh;
+    }
+
+    .hero-content {
+        padding-top: 110px;
+        padding-bottom: 32px;
+    }
+
+    .hero-title {
+        font-size: 36px;
+        letter-spacing: 1px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+        margin-bottom: 24px;
+    }
+
+    .search-block {
+        padding: 14px;
+    }
+
+    .search-title {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar-inner {
+        height: 26px;
+        font-size: 9px;
+        justify-content: center;
+    }
+
+    .toll-free {
+        font-size: 8px;
+        gap: 3px;
+    }
+
+    .toll-free .label {
+        display: none;
+    }
+
+    .toll-free strong {
+        font-size: 9px;
+    }
+
+    .header-inner {
+        height: 56px;
+    }
+
+    .brand-logo {
+        height: 32px;
+    }
+
+    .nav {
+        top: 82px;
+    }
+
+    .nav-list {
+        padding: 0 16px;
+    }
+
+    .nav-list a {
+        padding: 14px 0;
+        font-size: 15px;
+    }
+
+    .hero {
+        min-height: 55vh;
+    }
+
+    .hero-content {
+        padding-top: 100px;
+        padding-bottom: 24px;
+    }
+
+    .hero-title {
+        font-size: 28px;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .search-block {
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .search-title {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .agent-form .field select {
+        height: 40px;
+        font-size: 13px;
+        padding: 0 10px;
+    }
+
+    .btn-primary {
+        height: 40px;
+        padding: 0 18px;
+        font-size: 14px;
+    }
+}
+
+        /* Demo Info */
+        .demo-info {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--brand-red);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .demo-info {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                font-size: 12px;
+                padding: 12px 15px;
+            }
+        }
+
+/* About Section */
+.about-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.about-title {
+    font-size: 42px;
+    font-weight: 400;
+    color: #333;
+    margin-bottom: 50px;
+    letter-spacing: -0.5px;
+}
+
+.about-title .highlight {
+    color: #dc3545;
+    font-weight: 400;
+}
+
+.about-content {
+    max-width: 900px;
+    margin: 0 auto 40px;
+}
+
+.about-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.about-button {
+    display: inline-block;
+    padding: 12px 32px;
+    border: 2px solid #dc3545;
+    color: #dc3545;
+    background-color: transparent;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-weight: 400;
+}
+
+
+
+
+ .partners-section {
+            width: 100%;
+            padding: 80px 20px;
+            background-color:#FAFAFA;
+        }
+
+        .partners-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .partners-title {
+            font-size: 22px;
+            font-weight: 400;
+            color: #333;
+            margin-bottom: 24px;
+            text-align: left;
+            letter-spacing: -0.5px;
+        }
+
+        .partners-title .highlight {
+            color: #dc3545;
+            font-weight: 400;
+        }
+
+        .partners-slider-wrapper {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            cursor: grab;
+            padding: 20px 0;
+        }
+
+        .partners-slider-wrapper:active {
+            cursor: grabbing;
+        }
+
+        .partners-slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            will-change: transform;
+            user-select: none;
+        }
+
+        .partner-slide {
+            min-width: 200px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .partner-logo {
+            width: 100%;
+            max-width: 160px;
+            height: auto;
+            object-fit: contain;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 1024px) {
+            .partners-section {
+                padding: 60px 20px;
+            }
+
+            .partners-title {
+                font-size: 36px;
+                margin-bottom: 50px;
+            }
+
+            .partner-slide {
+                min-width: 180px;
+                padding: 0 18px;
+            }
+
+            .partner-logo {
+                max-width: 140px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .partners-section {
+                padding: 50px 20px;
+            }
+
+            .partners-title {
+                font-size: 32px;
+                margin-bottom: 40px;
+            }
+
+            .partner-slide {
+                min-width: 150px;
+                padding: 0 15px;
+            }
+
+            .partner-logo {
+                max-width: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .partners-section {
+                padding: 40px 15px;
+            }
+
+            .partners-title {
+                font-size: 28px;
+                margin-bottom: 35px;
+            }
+
+            .partner-slide {
+                min-width: 130px;
+                padding: 0 12px;
+            }
+
+            .partner-logo {
+                max-width: 100px;
+            }
+        }
+
+
+
+
+
+
+.footer {
+  background: #FAFAFA;
+  padding: 0px 174px;
+  color: #333;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.footer-column {
+  flex: 1 1 300px;
+  margin: 10px;
+}
+
+.footer-column h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.footer-column ul {
+    margin-left: -25px;
+  list-style: none;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+  text-decoration: none;
+  color: #ff0000;
+  font-size: 15px;
+}
+
+.footer-column ul li a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.sister-org p {
+  font-size: 17px;
+  margin-bottom: 10px;
+  
+  color: #333;
+}
+
+.sister-org img {
+  width: 120px;
+  margin-top: 5px;
+}
+
+.social-icons {
+  margin: 25px 0 10px 0;
+}
+
+.social-icons a {
+  display: inline-block;
+  margin: 0 10px;
+  /* background-color: #f2f2f2; */
+  color: #333;
+  width: 35px;
+  height: 35px;
+  line-height: 35px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 16px;
+  transition: 0.3s ease;
+}
+.social-icons a i img {
+  display: inline-block;
+  margin: 0 10px;
+  /* background-color: #f2f2f2; */
+  color: #333;
+  width: 35px;
+  height: 35px;
+  line-height: 35px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 16px;
+  transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+  /* background-color: #d40000; */
+  color: #fff;
+}
+
+.footer p.copyright {
+  font-size: 15px;
+  color: #444;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer {
+    padding: 30px 40px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-column {
+    margin-bottom: 30px;
+  }
+
+  .sister-org img {
+    width: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 20px;
+  }
+
+  .footer-column h3 {
+    font-size: 18px;
+  }
+
+  .footer-column ul li a {
+    font-size: 14px;
+  }
+
+  .social-icons a {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    font-size: 14px;
+  }
+}
+
+        /* Mission & Vision Section */
+        .mission-vision-section {
+            background: white;
+            padding: 60px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .mission-vision-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .mission-box, .vision-box {
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .section-title .highlight {
+            color: #e74c3c;
+        }
+
+        .section-description {
+            color: #666;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about-section {
+            background: #f5f5f5;
+            padding: 80px 20px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        .stats-box {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 300;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.5rem;
+            color: #e74c3c;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .mission-vision-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+            }
+
+            .stat-label {
+                font-size: 1.25rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .mission-vision-section {
+                padding: 40px 15px;
+            }
+
+            .about-section {
+                padding: 50px 15px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .section-description {
+                font-size: 0.95rem;
+            }
+
+            .about-text {
+                font-size: 0.95rem;
+                text-align: left;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .stat-label {
+                font-size: 1.1rem;
+            }
+
+            .mission-vision-grid {
+                gap: 30px;
+            }
+
+            .about-grid {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .section-description {
+                font-size: 0.9rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .stat-label {
+                font-size: 1rem;
+            }
+        }
+
+   </style>
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="toll-free">
+        <span class="icon">☎</span>
+        <span class="label">Toll Free No:</span>
+        <strong>166001 - 44444</strong>
+      </div>
+    </div>
+  </div>
+  <div class="container header-inner navrow">
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <a href="index.html" class="brand">
+      <img src="Prabhu_logo-1.png" alt="Prabhu Money Transfer" class="brand-logo">
+    </a>
+  <nav class="nav" id="mainNav">
+   <ul class="nav-list">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="aboutus.html">About Us</a></li>
+    <li><a href="services.html">Our Services</a></li>
+    <li><a href="news-and-events.html">News and Events</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li class="has-dropdown">
+      <a href="">Compliance</a>
+      <ul class="dropdown-menu">
+        <li><a href="anti-money-laundering.html">Anti Money Laundering (AML)</a></li>
+        <li><a href="privacy-notice.html">Privacy Policy</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</header>
+
+    <section class="top1 hero">
+      <div class="overlay"></div>
+     
+      </div>
+    </section>
+
+  
+
+      <!-- Add About Us section here -->
+    <section class="about-section" id="about">
+        <h2 class="about-title">About <span class="highlight">Us</span></h2>
+        <div class="about-content">
+            <p class="about-text">
+                Prabhu Money Transfer P. Ltd (Prabhu) is a leading remittance company registered in Nepal and having many international branches/agents in different parts of the Asia and North America. Prabhu is a very popular and reputed money transfer organization among the Nepalese in Malaysia, Qatar, Saudi Arabia, Kuwait, UAE, USA and other countries. Prabhu is reputable and well-known brand name (synonym) of remittance for Nepal among Nepalese Labors and residents in Foreign Countries.
+            </p>
+            <!-- <a href="#" class="about-button">More About Us</a> -->
+        </div>
+    </section>
+    <!-- End About Us section -->
+    <!-- Mission & Vision Section -->
+    <section class="mission-vision-section">
+        <div class="container">
+            <div class="mission-vision-grid">
+                <div class="mission-box">
+                    <h2 class="section-title">Our <span class="highlight">Mission</span></h2>
+                    <p class="section-description">
+                        Prabhu shall provide Fast, Reliable and Secure Remittance services to our Customers in full compliance with all laws and delivering total Customer Satisfaction.
+                    </p>
+                </div>
+                <div class="vision-box">
+                    <h2 class="section-title">Our <span class="highlight">Vision</span></h2>
+                    <p class="section-description">
+                        We aim to be the leading Remittance Service Provider in Asia
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <p class="about-text">
+                        With the increase in the number of Nepalese national going abroad for employment, the scope of remittance business in the country has grown in recent years. To serve this market, Prabhu Money Transfer Pvt. Ltd. was established in the year 2002. The flagship venture, Prabhu Money Transfer (Nepal) is one of the top remittance companies of Nepal. The company has tie-ups with almost all major banks of Nepal for instant payment distribution and account deposit to all banks and financial institutions in Nepal. Prabhu have deployed many staff to the different exchange houses for marketing and as counter tellers for remittance system operation. Prabhu in Nepal operates the internationally recognised Prabhu systems which have tie-ups with State Bank of India (SBI) and other Indian Banks can remit to Nepal through Reserve Bank of India's National Electronic Fund Transfer (NEFT) system.
+                    </p>
+                </div>
+                <div class="stats-box">
+                    <div class="stat-number">6000+</div>
+                    <div class="stat-label">Locations</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ <div class="swiper-container" id="swiper">
+        <div class="swiper-wrapper" id="swiperWrapper">
+            <!-- Slides will be dynamically inserted here -->
+        </div>
+    </div>
+
+
+
+          <section class="partners-section">
+        <div class="partners-container">
+            <h2 class="partners-title">Our Valuable <span class="highlight">Partners</span></h2>
+            
+            <div class="partners-slider-wrapper" id="sliderWrapper">
+                <div class="partners-slider" id="partnersSlider">
+                    <!-- Partners will be dynamically inserted -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+      <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Navigation</h3>
+        <ul>
+           <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="anti-money-laundering.html">Anti Money Laundering (AML)</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Downloads</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="news-and-events.html">News and Events</a></li>
+          <li><a href="#">Our Networks</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="index.html">Prabhu Money Transfer</a></li>
+          <li><a href="privacy-notice.html">Privacy Policy</a></li>
+          <li><a href="service-charge.html">Service Charge</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Downloads</h3>
+        <ul>
+          <li><a href="UPDATE.pdf">Agent Update</a></li>
+          <li><a href="https://www.prabhumoneytransfer.com.np/wp-content/uploads/2023/02/Updated_MERGER.xls">Merged Financial Institutions List</a></li>
+          <li><a href="New_CDD-1.jpg">CDD Form</a></li>
+          <li><a href="download.html">See More ››</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="sister-org">
+        <p>Our Sister Organizations</p>
+        <img src="Prabhu_logo-1.png" alt="Prabhu Money Transfer" />
+      </div>
+
+      <div class="social-icons">
+        <a href="https://www.facebook.com/prabhumoneytransfer"><i class="fa-brands fa-facebook-f"><img src="ic_facebook.png" alt="" srcset=""></i></a>
+        <a href="https://x.com/Money_Prabhu?ref_src=twsrc%5Etfw"><i class="fa-brands fa-twitter"><img src="ic_twitter.png" alt=""></i></a>
+      </div>
+      <p class="copyright">Copyright. All rights reserved</p>
+    </div>
+  </footer>
+
+
+
+
+   <script>
+    
+  // Mobile menu toggle
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+        const siteHeader = document.getElementById('siteHeader');
+
+        navToggle.addEventListener('click', function() {
+            mainNav.classList.toggle('nav-open');
+            navToggle.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!navToggle.contains(event.target) && !mainNav.contains(event.target)) {
+                mainNav.classList.remove('nav-open');
+                navToggle.classList.remove('active');
+            }
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 36) {
+                siteHeader.classList.add('scrolled');
+            } else {
+                siteHeader.classList.remove('scrolled');
+            }
+        });
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.querySelector('.nav');
+    var header = document.querySelector('.site-header');
+    if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+            nav.classList.toggle('open');
+        });
+    }
+
+    var lastY = 0;
+    window.addEventListener('scroll', function () {
+        var y = window.scrollY || window.pageYOffset;
+        if (!header) return;
+        if (y > 10) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+        lastY = y;
+    });
+});
+
+
+
+
+
+
+const images = [
+  
+];
+
+class TouchSwiper {
+    constructor(container, images) {
+        this.container = container;
+        this.wrapper = container.querySelector('#swiperWrapper');
+        this.images = images;
+        this.currentIndex = 0;
+        this.startX = 0;
+        this.currentX = 0;
+        this.isDragging = false;
+        this.startTranslate = 0;
+
+        this.init();
+        this.setupEventListeners();
+    }
+
+    init() {
+ 
+        // Start at first real slide (index 1, after the clone)
+        this.currentIndex = 1;
+        this.updatePosition(false);
+    }
+
+    setupEventListeners() {
+        // Touch events
+        this.wrapper.addEventListener('touchstart', this.handleTouchStart.bind(this));
+        this.wrapper.addEventListener('touchmove', this.handleTouchMove.bind(this));
+        this.wrapper.addEventListener('touchend', this.handleTouchEnd.bind(this));
+
+        // Mouse events
+        this.wrapper.addEventListener('mousedown', this.handleTouchStart.bind(this));
+        this.wrapper.addEventListener('mousemove', this.handleTouchMove.bind(this));
+        this.wrapper.addEventListener('mouseup', this.handleTouchEnd.bind(this));
+        this.wrapper.addEventListener('mouseleave', this.handleTouchEnd.bind(this));
+
+        // Prevent default drag
+        this.wrapper.addEventListener('dragstart', e => e.preventDefault());
+    }
+
+    handleTouchStart(e) {
+        this.isDragging = true;
+        this.startX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+        this.startTranslate = -this.currentIndex * 100;
+        this.wrapper.style.transition = 'none';
+    }
+
+    handleTouchMove(e) {
+        if (!this.isDragging) return;
+
+        this.currentX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+        const diff = this.currentX - this.startX;
+        const percentage = (diff / this.container.offsetWidth) * 100;
+
+        this.wrapper.style.transform = `translateX(${this.startTranslate + percentage}%)`;
+    }
+
+    handleTouchEnd() {
+        if (!this.isDragging) return;
+
+        this.isDragging = false;
+        const diff = this.currentX - this.startX;
+        const threshold = this.container.offsetWidth * 0.2;
+
+        if (Math.abs(diff) > threshold) {
+            if (diff > 0) {
+                this.prev();
+            } else {
+                this.next();
+            }
+        } else {
+            this.updatePosition(true);
+        }
+    }
+
+    next() {
+        this.currentIndex++;
+        this.updatePosition(true);
+        this.checkLoop();
+    }
+
+    prev() {
+        this.currentIndex--;
+        this.updatePosition(true);
+        this.checkLoop();
+    }
+
+    updatePosition(animate = true) {
+        this.wrapper.style.transition = animate ? 'transform 0.3s ease-out' : 'none';
+        this.wrapper.style.transform = `translateX(-${this.currentIndex * 100}%)`;
+    }
+
+    checkLoop() {
+        setTimeout(() => {
+            const totalSlides = this.images.length + 2;
+
+            if (this.currentIndex === 0) {
+                this.currentIndex = this.images.length;
+                this.updatePosition(false);
+            } else if (this.currentIndex === totalSlides - 1) {
+                this.currentIndex = 1;
+                this.updatePosition(false);
+            }
+        }, 300);
+    }
+
+    goToSlide(index) {
+        this.currentIndex = index;
+        this.updatePosition(true);
+    }
+}
+
+// Initialize swiper
+const swiperContainer = document.getElementById('swiper');
+new TouchSwiper(swiperContainer, images);
+
+
+
+
+// Partner logos - replace with your actual logo URLs
+const partners = [
+    'p1.png',
+    'p2.png',
+    'p3.png',
+
+    'p4.png',
+    'p5.png',
+    'p6.png',
+    'p7.png',
+    'p8.png'
+];
+
+class PartnersSwiper {
+    constructor(wrapper, slider, partners) {
+        this.wrapper = wrapper;
+        this.slider = slider;
+        this.partners = partners;
+        this.isDragging = false;
+        this.startX = 0;
+        this.currentX = 0;
+        this.currentTranslate = 0;
+        this.prevTranslate = 0;
+        this.animationID = null;
+        this.currentIndex = 0;
+
+        this.init();
+        this.setupEvents();
+        this.startAutoScroll();
+    }
+
+    init() {
+        // Triple the partners for seamless infinite loop
+        const allPartners = [...this.partners, ...this.partners, ...this.partners];
+
+        allPartners.forEach(partner => {
+            const slide = document.createElement('div');
+            slide.className = 'partner-slide';
+            slide.innerHTML = `<img src="${partner}" alt="Partner Logo" class="partner-logo" draggable="false">`;
+            this.slider.appendChild(slide);
+        });
+
+        // Calculate initial position to start at middle set
+        const slideWidth = this.getSlideWidth();
+        this.currentTranslate = -(this.partners.length * slideWidth);
+        this.prevTranslate = this.currentTranslate;
+        this.setSliderPosition();
+    }
+
+    getSlideWidth() {
+        const slide = this.slider.querySelector('.partner-slide');
+        return slide ? slide.offsetWidth : 200;
+    }
+
+    setupEvents() {
+        // Mouse events
+        this.wrapper.addEventListener('mousedown', this.touchStart.bind(this));
+        this.wrapper.addEventListener('mousemove', this.touchMove.bind(this));
+        this.wrapper.addEventListener('mouseup', this.touchEnd.bind(this));
+        this.wrapper.addEventListener('mouseleave', this.touchEnd.bind(this));
+
+        // Touch events
+        this.wrapper.addEventListener('touchstart', this.touchStart.bind(this));
+        this.wrapper.addEventListener('touchmove', this.touchMove.bind(this));
+        this.wrapper.addEventListener('touchend', this.touchEnd.bind(this));
+
+        // Prevent context menu on long press
+        this.wrapper.addEventListener('contextmenu', e => e.preventDefault());
+
+        // Window resize
+        window.addEventListener('resize', () => {
+            this.handleResize();
+        });
+    }
+
+    touchStart(e) {
+        this.isDragging = true;
+        this.startX = this.getPositionX(e);
+        this.animationID = requestAnimationFrame(this.animation.bind(this));
+        this.slider.style.transition = 'none';
+        this.stopAutoScroll();
+    }
+
+    touchMove(e) {
+        if (!this.isDragging) return;
+        const currentPosition = this.getPositionX(e);
+        this.currentTranslate = this.prevTranslate + currentPosition - this.startX;
+    }
+
+    touchEnd() {
+        if (!this.isDragging) return;
+
+        this.isDragging = false;
+        cancelAnimationFrame(this.animationID);
+
+        this.prevTranslate = this.currentTranslate;
+        this.slider.style.transition = 'transform 0.3s ease-out';
+        this.checkBoundaries();
+
+        // Restart auto-scroll after 2 seconds
+        setTimeout(() => {
+            this.startAutoScroll();
+        }, 2000);
+    }
+
+    getPositionX(e) {
+        return e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+    }
+
+    animation() {
+        this.setSliderPosition();
+        if (this.isDragging) {
+            requestAnimationFrame(this.animation.bind(this));
+        }
+    }
+
+    setSliderPosition() {
+        this.slider.style.transform = `translateX(${this.currentTranslate}px)`;
+    }
+
+    checkBoundaries() {
+        const slideWidth = this.getSlideWidth();
+        const totalWidth = this.partners.length * slideWidth;
+
+        // If scrolled too far right (past first set)
+        if (this.currentTranslate > -slideWidth) {
+            this.currentTranslate = -(totalWidth + this.currentTranslate + slideWidth);
+            this.prevTranslate = this.currentTranslate;
+            setTimeout(() => {
+                this.slider.style.transition = 'none';
+                this.setSliderPosition();
+            }, 300);
+        }
+
+        // If scrolled too far left (past last set)
+        if (this.currentTranslate < -(totalWidth * 2)) {
+            this.currentTranslate = -(totalWidth + Math.abs(this.currentTranslate) % totalWidth);
+            this.prevTranslate = this.currentTranslate;
+            setTimeout(() => {
+                this.slider.style.transition = 'none';
+                this.setSliderPosition();
+            }, 300);
+        }
+    }
+
+    startAutoScroll() {
+        this.stopAutoScroll();
+        this.autoScrollInterval = setInterval(() => {
+            this.autoScroll();
+        }, 30);
+    }
+
+    stopAutoScroll() {
+        if (this.autoScrollInterval) {
+            clearInterval(this.autoScrollInterval);
+        }
+    }
+
+    autoScroll() {
+        const speed = 0.5; // Pixels per frame
+        this.currentTranslate -= speed;
+        this.prevTranslate = this.currentTranslate;
+        this.setSliderPosition();
+        this.checkBoundaries();
+    }
+
+    handleResize() {
+        const slideWidth = this.getSlideWidth();
+        const position = Math.round(this.currentTranslate / slideWidth);
+        this.currentTranslate = position * slideWidth;
+        this.prevTranslate = this.currentTranslate;
+        this.setSliderPosition();
+    }
+}
+
+// Initialize partners swiper
+const sliderWrapper = document.getElementById('sliderWrapper');
+const partnersSlider = document.getElementById('partnersSlider');
+new PartnersSwiper(sliderWrapper, partnersSlider, partners);
+
+   </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prabhu Money Transfer</title>
+  <link rel="shortcut icon" href="images/Prabhu_logo_small.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="toll-free">
+          <span class="icon">☎</span>
+          <span class="label">Toll Free No:</span>
+          <strong>166001 - 44444</strong>
+        </div>
+      </div>
+    </div>
+    <div class="container header-inner navrow">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <a href="#" class="brand">
+        <img src="images/Prabhu_logo-1.png" alt="Prabhu Money Transfer" class="brand-logo">
+      </a>
+      <nav class="nav" id="mainNav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="news-and-events.html">News and Events</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li class="has-dropdown">
+            <a href="">Compliance</a>
+            <ul class="dropdown-menu">
+              <li><a href="anti-money-laundering.html">Anti Money Laundering (AML)</a></li>
+              <li><a href="privacy-notice.html">Privacy Policy</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="top1 hero">
+    <div class="overlay"></div>
+    <div class="container hero-content">
+      <h1 class="hero-title">WE ARE HERE FOR YOU</h1>
+      <p class="hero-subtitle">Your safe, easy and reliable money transfer partner</p>
+
+      <div class="search-block">
+        <p class="search-title">Search for your nearest Agent</p>
+        <form class="agent-form" onsubmit="return false;">
+          <div class="field">
+            <select id="country" aria-label="Country">
+              <option value="">Select Country</option>
+              <option value="nepal">Nepal</option>
+              <option value="india">India</option>
+              <option value="bahrain">Bahrain</option>
+              <option value="malaysia">Malaysia</option>
+              <option value="saudi">Saudi Arabia</option>
+              <option value="uae">United Arab Emirates</option>
+              <option value="usa">United States of America</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <select id="agent" aria-label="Agent">
+              <option value="">Select Agent</option>
+            </select>
+          </div>
+
+          <button class="btn-primary" type="submit">Find Agent</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="features" id="features">
+    <div class="container">
+      <div class="feat-head">
+        <h2 class="feat-title">Never Miss a <span>Payment</span></h2>
+        <p class="feat-desc">You can use transaction status tracker to know where your money is and how long before you
+          receive the money.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <div class="feat-icon"><img src="images/kama1.png" alt="Guaranteed"></div>
+          <div class="feat-label">Guaranteed</div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon"><img src="images/kama2.png" alt="Safe"></div>
+          <div class="feat-label">Safe</div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon"><img src="images/forkana.png" alt="Secure"></div>
+          <div class="feat-label">Secure</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add About Us section here -->
+  <section class="about-section" id="about">
+    <h2 class="about-title">About <span class="highlight">Us</span></h2>
+    <div class="about-content">
+      <p class="about-text">
+        Prabhu Money Transfer P. Ltd (Prabhu) is a leading remittance company registered in Nepal and having many
+        international branches/agents in different parts of the Asia and North America. Prabhu is a very popular and
+        reputed money transfer organization among the Nepalese in Malaysia, Qatar, Saudi Arabia, Kuwait, UAE, USA and
+        other countries. Prabhu is reputable and well-known brand name (synonym) of remittance for Nepal among Nepalese
+        Labors and residents in Foreign Countries.
+      </p>
+      <a href="aboutus.html" class="about-button">More About Us</a>
+    </div>
+  </section>
+  <!-- End About Us section -->
+
+  <div class="random-background">
+    <section class="services-section">
+      <h2 class="services-title">Our <span class="highlight">Services</span></h2>
+
+      <div class="services-grid">
+        <a href="services.html" class="service-card">
+          <img src="images/payment-method-1.png" alt="Cash Pickup" class="service-icon">
+          <h3 class="service-title">Cash Pickup</h3>
+          <p class="service-description">Simple, easy, quick and hassle-free, cash transfer.</p>
+        </a>
+
+        <a href="services.html" class="service-card">
+          <img src="images/piggy-bank-with-coin-1.png" alt="Account Deposit" class="service-icon">
+          <h3 class="service-title">Account Deposit</h3>
+          <p class="service-description">Real Time Transfer money directly to an existing beneficiary's bank account.
+          </p>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <div class="swiper-container" id="swiper">
+    <div class="swiper-wrapper" id="swiperWrapper">
+      <!-- Slides will be dynamically inserted here -->
+    </div>
+  </div>
+
+
+
+  <section class="partners-section">
+    <div class="partners-container">
+      <h2 class="partners-title">Our Valuable <span class="highlight">Partners</span></h2>
+
+      <div class="partners-slider-wrapper" id="sliderWrapper">
+        <div class="partners-slider" id="partnersSlider">
+          <!-- Partners will be dynamically inserted -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="anti-money-laundering.html">Anti Money Laundering (AML)</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Downloads</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="news-and-events.html">News and Events</a></li>
+          <li><a href="#">Our Networks</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="index.html">Prabhu Money Transfer</a></li>
+          <li><a href="privacy-notice.html">Privacy Policy</a></li>
+          <li><a href="service-charge.html">Service Charge</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Downloads</h3>
+        <ul>
+          <li><a href="UPDATE.pdf">Agent Update</a></li>
+          <li><a href="https://www.prabhumoneytransfer.com.np/wp-content/uploads/2023/02/Updated_MERGER.xls">Merged
+              Financial Institutions List</a></li>
+          <li><a href="images/New_CDD-1.jpg">CDD Form</a></li>
+          <li><a href="download.html">See More ››</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="sister-org">
+        <p>Our Sister Organizations</p>
+        <img src="images/Prabhu_logo-1.png" alt="Prabhu Money Transfer" />
+      </div>
+
+      <div class="social-icons">
+        <a href="https://www.facebook.com/prabhumoneytransfer"><i class="fa-brands fa-facebook-f"><img
+              src="images/ic_facebook.png" alt="" srcset=""></i></a>
+        <a href="https://x.com/Money_Prabhu?ref_src=twsrc%5Etfw"><i class="fa-brands fa-twitter"><img
+              src="images/ic_twitter.png" alt=""></i></a>
+      </div>
+
+      <p class="copyright">Copyright. All rights reserved</p>
+    </div>
+  </footer>
+
+
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>
